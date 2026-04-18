@@ -44,9 +44,10 @@ Recommended first delivery:
 
 Current repository state:
 
-- A native SwiftUI macOS app scaffold exists.
-- The rename engine exists and is covered by basic tests.
-- Finder integration is not implemented yet.
+- A native SwiftUI macOS app exists.
+- A shared rename engine exists and is covered by basic tests.
+- A Finder Quick Action exists and is installed through a repo script.
+- A CLI helper exists for Finder integration and scripted use.
 
 ## Supported UX Patterns
 
@@ -138,10 +139,11 @@ When agents add code, they should also update:
 
 ## Current Implementation Notes
 
-- The shared rename logic lives in `Sources/LRVToMP4MacUtil/LRVRenamer.swift`.
-- The first UI lives in SwiftUI and supports folder selection and drag-and-drop.
+- The shared rename logic lives in `Sources/LRVToMP4Core/LRVRenamer.swift`.
+- The app UI lives in SwiftUI and supports folder selection and drag-and-drop.
 - Conflict handling currently defaults to skip existing `.mp4` targets.
-- Agents adding Finder integration should reuse the rename engine rather than duplicating rename logic.
+- Finder integration uses `Sources/LRVToMP4CLI` plus `Scripts/install-finder-quick-action.sh`.
+- Agents should continue reusing the shared rename engine rather than duplicating rename logic.
 
 ## Collaboration Notes
 

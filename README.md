@@ -1,7 +1,8 @@
 # LRV to MP4 Mac Utility
 
 ### Note
-This project has been created with Codex
+This project has been created with Codex.
+
 This is the only human part 🫣
 
 ## Overview
@@ -20,17 +21,19 @@ The goal of this project is to provide a simpler, more accessible macOS experien
 
 ## Current Implementation
 
-The current version is a lightweight SwiftUI macOS app.
+The project now includes two working macOS entry points built on the same rename engine:
 
-It supports:
+- A lightweight SwiftUI macOS app
+- A Finder Quick Action for right-click access on folders
+
+Current features:
 
 - Choosing a folder with a native macOS folder picker
 - Dragging and dropping a folder onto the app window
+- Right-clicking a folder in Finder and running `LRV to MP4`
 - Renaming `.LRV` files to `.mp4`
 - Skipping files when the target `.mp4` already exists
 - Showing a completion summary with renamed, skipped, and failed counts
-
-Finder right-click integration is still planned, but the first working version is the app itself.
 
 ## What The Utility Does
 
@@ -60,13 +63,10 @@ This project should support one or both of these access patterns:
 1. Finder right-click action on a folder.
 2. A lightweight standalone utility that accepts a folder by drag and drop or file picker.
 
-Implemented first step:
+Implemented:
 
 - A small SwiftUI utility app
-
-Planned next step:
-
-- A Finder Quick Action or other right-click integration
+- A Finder Quick Action installed into macOS Services
 
 ## Expected User Flow
 
@@ -157,7 +157,12 @@ The first usable version should satisfy all of the following:
 ## Project Structure
 
 - `Package.swift`: Swift package definition
-- `Sources/LRVToMP4MacUtil`: app source code
+- `Sources/LRVToMP4Core`: shared rename engine
+- `Sources/LRVToMP4MacUtil`: SwiftUI macOS app
+- `Sources/LRVToMP4CLI`: CLI helper used by Finder integration
+- `Scripts/install-finder-quick-action.sh`: installs the Finder Quick Action
+- `Scripts/finder-quick-action-runner.sh`: Finder-facing runner script
+- `FinderQuickActionTemplate`: Quick Action bundle template
 - `Tests/LRVToMP4MacUtilTests`: rename engine tests
 - `AGENTS.md`: implementation guidance for coding agents
 
@@ -172,7 +177,13 @@ swift build
 Run the app:
 
 ```sh
-swift run
+swift run LRVToMP4MacUtil
+```
+
+Run the CLI directly on a folder:
+
+```sh
+swift run lrv-to-mp4-cli /path/to/folder
 ```
 
 Run tests:
@@ -183,6 +194,28 @@ swift test
 
 If you prefer, the package can also be opened in Xcode for a more standard macOS app workflow.
 
+## Finder Quick Action Installation
+
+Install the Finder right-click action:
+
+```sh
+zsh Scripts/install-finder-quick-action.sh
+```
+
+This installs:
+
+- The Quick Action bundle to `~/Library/Services/LRV to MP4.workflow`
+- The CLI helper to `~/Library/Application Support/LRVToMP4MacUtil/bin/lrv-to-mp4-cli`
+
+## Finder Quick Action Usage
+
+1. Open Finder.
+2. Right-click a folder containing GoPro `.LRV` files.
+3. Open `Quick Actions` or `Services`.
+4. Choose `LRV to MP4`.
+
+If the action does not appear immediately, relaunch Finder or log out and back in.
+
 ## Status
 
-The repository now contains a first working native macOS app scaffold plus the core rename logic and tests. Finder integration can be added next based on the same rename engine.
+The repository now contains a working native macOS app, a shared rename engine, a CLI helper, and an installable Finder Quick Action built on the same core logic.
